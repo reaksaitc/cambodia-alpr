@@ -1,0 +1,16 @@
+{
+  "application_id": "alpr_v2_consolidated",
+  "default_rectifier": "spatial_g3",
+  "preferred_device": "auto",
+  "allow_cpu_fallback": true,
+  "torch_threads": 2,
+  "opencv_threads": 1,
+  "max_upload_bytes": 20971520,
+  "max_decoded_pixels": 24000000,
+  "rectifier_labels": {
+    "spatial_g3": "Spatial corners — V2 candidate"
+  },
+  "association_policy": "highest-confidence vehicle, then highest-confidence plate within its padded crop",
+  "spatial_registry": null,
+  "frozen_registry": null
+}

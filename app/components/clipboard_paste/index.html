@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #e6edf5;
+    overflow: hidden;
+  }
+  .paste-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+  .paste-area {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    background: rgba(38, 190, 165, 0.08);
+    border: 1.5px dashed #26bea5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .paste-area:focus, .paste-area:hover {
+    background: rgba(38, 190, 165, 0.16);
+    border-color: #1ea68f;
+    box-shadow: 0 0 0 2px rgba(38, 190, 165, 0.25);
+  }
+  .paste-icon {
+    font-size: 1rem;
+  }
+  .paste-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #26bea5;
+  }
+  .status-text {
+    font-size: 0.75rem;
+    color: #8899a6;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+</head>
+<body>
+<div class="paste-container">
+  <div class="paste-area" id="pasteArea" tabindex="0" title="Click here and press Ctrl+V to paste an image">
+    <span class="paste-icon">📋</span>
+    <span class="paste-text" id="btnLabel">Paste image (Ctrl+V)</span>
+  </div>
+  <div class="status-text" id="statusMsg">Click or focus & press Ctrl+V</div>
+</div>
+
+<script>
+// Pure JavaScript Streamlit Component Protocol (Zero External Dependencies)
+const Streamlit = {
+  setComponentReady: function() {
+    window.parent.postMessage({
+      isStreamlitMessage: true,
+      type: "streamlit:componentReady",
+      apiVersion: 1
+    }, "*");
+  },
+  setFrameHeight: function(height) {
+    window.parent.postMessage({
+      isStreamlitMessage: true,
+      type: "streamlit:setFrameHeight",
+      height: height || 72
+    }, "*");
+  },
+  setComponentValue: function(value) {
+    window.parent.postMessage({
+      isStreamlitMessage: true,
+      type: "streamlit:setComponentValue",
+      value: value
+    }, "*");
+  }
+};
+
+const pasteArea = document.getElementById('pasteArea');
+const statusMsg = document.getElementById('statusMsg');
+
+function processImageFile(file) {
+  if (!file || !file.type || !file.type.startsWith('image/')) {
+    statusMsg.textContent = 'Clipboard item is not an image.';
+    return;
+  }
+  statusMsg.textContent = 'Processing image...';
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    statusMsg.textContent = 'Pasted image ready!';
+    Streamlit.setComponentValue({
+      data: e.target.result,
+      name: file.name || 'pasted_image.png',
+      time: Date.now()
+    });
+  };
+  reader.onerror = function() {
+    statusMsg.textContent = 'Failed to read image file.';
+  };
+  reader.readAsDataURL(file);
+}
+
+// 1. Focused area paste listener (Ctrl+V)
+pasteArea.addEventListener('paste', function(e) {
+  e.preventDefault();
+  const clipboardData = e.clipboardData || window.clipboardData;
+  if (!clipboardData) return;
+  const items = clipboardData.items;
+  let found = false;
+  for (let i = 0; i < items.length; i++) {
+    if (items[i].type && items[i].type.indexOf('image') !== -1) {
+      const file = items[i].getAsFile();
+      processImageFile(file);
+      found = true;
+      break;
+    }
+  }
+  if (!found) {
+    statusMsg.textContent = 'No image found in clipboard.';
+  }
+});
+
+// 2. Click to paste via Navigator Clipboard API
+pasteArea.addEventListener('click', async function() {
+  pasteArea.focus();
+  if (navigator.clipboard && navigator.clipboard.read) {
+    try {
+      statusMsg.textContent = 'Reading clipboard...';
+      const items = await navigator.clipboard.read();
+      for (const item of items) {
+        for (const type of item.types) {
+          if (type.startsWith('image/')) {
+            const blob = await item.getType(type);
+            processImageFile(blob);
+            return;
+          }
+        }
+      }
+      statusMsg.textContent = 'No image in clipboard. Press Ctrl+V instead.';
+    } catch (err) {
+      statusMsg.textContent = 'Focused! Press Ctrl+V to paste.';
+    }
+  } else {
+    statusMsg.textContent = 'Focused! Press Ctrl+V to paste.';
+  }
+});
+
+// 3. Parent document paste listener fallback
+try {
+  window.parent.document.addEventListener('paste', function(e) {
+    const clipboardData = e.clipboardData || window.clipboardData;
+    if (!clipboardData) return;
+    const items = clipboardData.items;
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].type && items[i].type.indexOf('image') !== -1) {
+        const file = items[i].getAsFile();
+        processImageFile(file);
+        break;
+      }
+    }
+  });
+} catch(err) {
+  // Silent catch if cross-origin iframe security prevents parent binding
+}
+
+// Initialize Streamlit component communication
+window.addEventListener('load', function() {
+  Streamlit.setComponentReady();
+  Streamlit.setFrameHeight(72);
+});
+
+// Handle Streamlit render/theme updates
+window.addEventListener('message', function(event) {
+  if (event.data && event.data.type === 'streamlit:render') {
+    Streamlit.setFrameHeight(72);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Streamlit Community Cloud automatically detects requirements.txt at the repository root.
+# For cloud CPU deployment, requirements.txt points to CPU packages.
+# PyTorch CPU index complements PyPI; pure CPU wheels installed from PyTorch index.
+--index-url https://pypi.org/simple
+--extra-index-url https://download.pytorch.org/whl/cpu
+# For local GPU development, use requirements-gpu.txt.
+
+torch==2.14.0+cpu
+torchvision==0.29.0+cpu
+ultralytics==8.4.155
+opencv-python-headless==5.0.0.93
+numpy==2.5.3
+Pillow==12.3.0
+streamlit==1.64.0
+pyyaml==6.0.3
+pandas==3.1.1
+psutil==7.2.2
+timm==0.9.16
+altair==6.3.0
+matplotlib==3.11.2

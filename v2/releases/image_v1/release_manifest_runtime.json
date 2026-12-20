@@ -1,0 +1,504 @@
+{
+  "release_id": "cambodia_image_runtime_v1",
+  "scope": "production_runtime_inference",
+  "selected": {
+    "vehicle": {
+      "path": "v2/experiments/vehicle_shape_training_v1/fits/square/fit_20261208T120829Z_b918076e/checkpoints/update_1024.pt",
+      "sha256": "1074fcd45c3d159a5123dca35c37b76f5342187b4f78d7378efbb1b3e25fde98"
+    },
+    "plate": {
+      "path": "plate.pt",
+      "sha256": "17dac975bffa251bd315855f573b13512b64219eea01b64955d41eaf0ae096a4",
+      "origin": "retained V1 checkpoint; historical training recipe incomplete"
+    },
+    "number_region": {
+      "path": "pn_bbx.pt",
+      "sha256": "731ac749ea5a46bac5b8afb340f060ba03e01eac6a3b159945da2a6b3cbe7167",
+      "origin": "retained V1 checkpoint; historical training recipe incomplete"
+    },
+    "plate_category": {
+      "path": "pc_resnet18_v21_best.pt",
+      "sha256": "b0f757bc61b725a1b0215b166445931ae04959c2d95d136bfc238538995c0762",
+      "origin": "retained V1 checkpoint; historical training recipe incomplete"
+    },
+    "ocr": {
+      "path": "v2/experiments/ocr_revised_trainer_v1/runs/trainer_20261122T100715Z_109807fb/fits/T1/fit_20261122T110622Z_2cc95fef/checkpoints/epoch_0012.pt",
+      "sha256": "b6338881d236c9d72efc5efaebd6d9437260ff810810a0b3b0d77afd1b50d775",
+      "origin": "V2 SVTRv2-T T1 adaptation, epoch12"
+    },
+    "corners": {
+      "path": "v2/experiments/g3_corner_v1/runs/spatial_20261116T144223Z_b8245a6f/checkpoints/best_epoch_0046.pt",
+      "sha256": "ca26d1dc7050f2af069dc113e7162df78bf831d3c7ae224c195134e5f3753e6d",
+      "origin": "V2 spatial G3, best validation epoch46"
+    }
+  },
+  "association": "Frozen soft full-quad preference with usable-center fallback; at most3 vehicles",
+  "rectifier": "spatial_g3",
+  "ocr": "T1",
+  "reference_arm": "retained__raw",
+  "reference_run": "v2/experiments/plate_visible_association_v1/runs/comparison_20261212T133051Z_63eafd15",
+  "reference_metrics": {
+    "vc_correct": {
+      "correct": 174,
+      "denominator": 177
+    },
+    "target_grounded_vc_correct": {
+      "correct": 174,
+      "denominator": 177
+    },
+    "pc_correct": {
+      "correct": 177,
+      "denominator": 177
+    },
+    "pn_correct": {
+      "correct": 174,
+      "denominator": 177
+    },
+    "full_record_correct": {
+      "correct": 171,
+      "denominator": 177
+    },
+    "policy_vc_correct": {
+      "correct": 173,
+      "denominator": 174
+    },
+    "policy_grounded_correct": {
+      "correct": 173,
+      "denominator": 174
+    },
+    "policy_full_record_correct": {
+      "correct": 170,
+      "denominator": 174
+    },
+    "preparation_pn_correct": {
+      "correct": 172,
+      "denominator": 177
+    },
+    "preparation_full_record_correct": {
+      "correct": 169,
+      "denominator": 177
+    },
+    "images": 177,
+    "CER": 0.004467609828741623,
+    "edit_errors": 6,
+    "missing_VC": 0,
+    "missing_PN": 0,
+    "identities": 119,
+    "blocks": 117,
+    "target_vehicle_matched": {
+      "correct": 177,
+      "denominator": 177
+    },
+    "plate_proposal_matched": {
+      "correct": 177,
+      "denominator": 177
+    }
+  },
+  "metrics_role": "development_diagnostic",
+  "independent_test_performance_available": false,
+  "assets": [
+    {
+      "path": "pc_resnet18_v21_best.pt",
+      "bytes": 134415305,
+      "sha256": "b0f757bc61b725a1b0215b166445931ae04959c2d95d136bfc238538995c0762"
+    },
+    {
+      "path": "plate.pt",
+      "bytes": 5710851,
+      "sha256": "17dac975bffa251bd315855f573b13512b64219eea01b64955d41eaf0ae096a4"
+    },
+    {
+      "path": "pn_bbx.pt",
+      "bytes": 5447066,
+      "sha256": "731ac749ea5a46bac5b8afb340f060ba03e01eac6a3b159945da2a6b3cbe7167"
+    },
+    {
+      "path": "v2/.venv-gpu/Lib/site-packages/ultralytics/cfg/models/26/yolo26.yaml",
+      "bytes": 2120,
+      "sha256": "b1d1fa0c69eced64f9939536038bd8d697c32e72200b34187a767de431af7ef0"
+    },
+    {
+      "path": "v2/.venv-gpu/Lib/site-packages/ultralytics/nn/modules/block.py",
+      "bytes": 75557,
+      "sha256": "f815c656fc5c0d6f689322f1ef13655349c5d013792fdf08a7b9156751e21be3"
+    },
+    {
+      "path": "v2/.venv-gpu/Lib/site-packages/ultralytics/nn/modules/conv.py",
+      "bytes": 21132,
+      "sha256": "548ee1f3fa28542ad46b920e4d4271594efa09bc76c4ab3067a08a966f30648d"
+    },
+    {
+      "path": "v2/.venv-gpu/Lib/site-packages/ultralytics/nn/modules/head.py",
+      "bytes": 84447,
+      "sha256": "66d8230038c77481b1aa7dae8d909fd8cee138585544c4522e66bfa287c9cc01"
+    },
+    {
+      "path": "v2/.venv-gpu/Lib/site-packages/ultralytics/nn/tasks.py",
+      "bytes": 98490,
+      "sha256": "c3896877977a1dca2ffaa1f4ad755ebd57342cae0ec80c78fa45edaa67f5823e"
+    },
+    {
+      "path": "v2/.venv-gpu/Lib/site-packages/ultralytics/utils/nms.py",
+      "bytes": 13028,
+      "sha256": "f98d4b4f8b3ae2bdcd42b855b178d6904f8208c529d335201bae42da55d8b0e4"
+    },
+    {
+      "path": "v2/.venv-gpu/Lib/site-packages/ultralytics/utils/ops.py",
+      "bytes": 34578,
+      "sha256": "1a8034386c970fb779ef18f7117083dede6d138d4dbc5f66ed5db76624d36158"
+    },
+    {
+      "path": "v2/configs/geometry_experiment.json",
+      "bytes": 2446,
+      "sha256": "c29f86f42adb4fcb6eade1158c66788bd46e7f61b3a98ea509a61f04642abd89"
+    },
+    {
+      "path": "v2/configs/image_application_v1.json",
+      "bytes": 738,
+      "sha256": "ba08f03e29b1d56f0491002afa75e11be3ad66bcbbedb8f57814a262eade94ed"
+    },
+    {
+      "path": "v2/configs/image_application_v2.json",
+      "bytes": 964,
+      "sha256": "a4642f6578622ca1f33308488be5a701e0dc463e4e5ed44bda59a2e5e3e08b0f"
+    },
+    {
+      "path": "v2/configs/image_application_v3.json",
+      "bytes": 1828,
+      "sha256": "44665cc6d61ffd703a2ba60e49cc9df5e5ad95285015e1363d64217a8f0b861e"
+    },
+    {
+      "path": "v2/configs/ocr_adaptation_pilot_v1.json",
+      "bytes": 2181,
+      "sha256": "c7a2b2f83c0cc1de264dc1dfae3e623d31d34e202de6e451c99dae0e3d49fc05"
+    },
+    {
+      "path": "v2/configs/pc_mask_sensitivity_v1.json",
+      "bytes": 2468,
+      "sha256": "492621c7dd762a6f8dab64789d62eeda43910ad28f7b3014310d6327799582d0"
+    },
+    {
+      "path": "v2/configs/project_paths.json",
+      "bytes": 704,
+      "sha256": "8188031f673e379a8673c45fd88c9fdba833f0b4c12bbe06fc4269801e7c9575"
+    },
+    {
+      "path": "v2/configs/rebuild_corner_spatial_pilot_v1.json",
+      "bytes": 2744,
+      "sha256": "e0ca61dce2b8f38b5c04d6df1ae5603e51a39d4b717f42ada99f1dc10ef4602a"
+    },
+    {
+      "path": "v2/experiments/association_v1/policy.py",
+      "bytes": 3993,
+      "sha256": "980c63c70128c62d36219e5af29b3b25918d706c6382c9ba173e635561b6e9d6"
+    },
+    {
+      "path": "v2/experiments/g3_corner_v1/runs/spatial_20261116T144223Z_b8245a6f/checkpoints/best_epoch_0046.pt",
+      "bytes": 12631791,
+      "sha256": "ca26d1dc7050f2af069dc113e7162df78bf831d3c7ae224c195134e5f3753e6d"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/configs/rec/svtrv2/svtrv2_tiny_rctc.yml",
+      "bytes": 3593,
+      "sha256": "ca74267bff522150d202aae6b66af1638eb6dff091a5a9a0103628023739c718"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/modeling/__init__.py",
+      "bytes": 206,
+      "sha256": "1bb73875ed0e787179fa68f81bdfc91babf5382bc9ba0be14dedc597a6ae0613"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/modeling/base_recognizer.py",
+      "bytes": 2323,
+      "sha256": "c2492b6c5f07e82094dc3e0fa9853bd7d52316ee2b485506a53ca62fdb825d94"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/modeling/common.py",
+      "bytes": 7351,
+      "sha256": "82903551fbbac55d15c4dbedf2a4325a3f89ef0d80d7cc774894d6e87ead3ba1"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/modeling/decoders/__init__.py",
+      "bytes": 4033,
+      "sha256": "757a722952f09c6f548be346fb12f61c8b92b7a5805cac9ec97f68a93bc8e815"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/modeling/decoders/nrtr_decoder.py",
+      "bytes": 16390,
+      "sha256": "fbee9e2b7f01b21437b93a84d1aa48b00a077e39f2a62ac2534841c0e253b18b"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/modeling/decoders/rctc_decoder.py",
+      "bytes": 2318,
+      "sha256": "ce20cd2145f6321c87021b07b67de86f24cdb7ea0a20304c65676352c72d05ac"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/modeling/decoders/smtr_decoder.py",
+      "bytes": 29960,
+      "sha256": "9e9bb059990d369ea3574f0ca0f277d663b544bd9ec4dabc6ac99481e4fca0ab"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/modeling/encoders/__init__.py",
+      "bytes": 1217,
+      "sha256": "c53b8232d086d855954bfb4437103a46345da7b2b748208625d45fd2efcf67d7"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/modeling/encoders/svtrv2_lnconv_two33.py",
+      "bytes": 15758,
+      "sha256": "cdc0ea032be8a2be1ba7a6a433e5493515f9b98f8937e1123a4bbaa594971dde"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/modeling/transforms/__init__.py",
+      "bytes": 418,
+      "sha256": "e44178b6b4c3aa60528ca8cb3dba2dcc8363d40b8a5df5d968bb809e25449fdc"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/postprocess/__init__.py",
+      "bytes": 3118,
+      "sha256": "26eda14825bb1de102c651f54fa272ba5c5aa459e09527b1d1ec23bae37a257b"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/postprocess/ar_postprocess.py",
+      "bytes": 2121,
+      "sha256": "4af741bd0091687c74539b2c9f84445ba0c8978ac92c10a23985570b60dcae76"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/postprocess/ctc_postprocess.py",
+      "bytes": 4025,
+      "sha256": "387ec92a46b559cb2d7a86f64d0a9a5c98b127891509441ebe450e49a20575fb"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/postprocess/smtr_postprocess.py",
+      "bytes": 2516,
+      "sha256": "a9fd84a777d6ca761e03075adfaca17c1046e41fc2d7daf51e7a87488c41b290"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/openrec/preprocess/resize.py",
+      "bytes": 20010,
+      "sha256": "efb5787178b4f889bbca51e4b4a0b58c51062f58568d53ec7fd5c75b8a9055fb"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_protocol_v1/runs/preparation_20261122T093501Z_9a5ad063/inspection/source_exact/tools/utils/EN_symbol_dict.txt",
+      "bytes": 187,
+      "sha256": "f78699bea31752580f18344fd2c276171d1fd8268094b655452f703fe941e6e0"
+    },
+    {
+      "path": "v2/experiments/ocr_revised_trainer_v1/runs/trainer_20261122T100715Z_109807fb/fits/T1/fit_20261122T110622Z_2cc95fef/checkpoints/epoch_0012.pt",
+      "bytes": 64117573,
+      "sha256": "b6338881d236c9d72efc5efaebd6d9437260ff810810a0b3b0d77afd1b50d775"
+    },
+    {
+      "path": "v2/experiments/vehicle_association_square_v1/policy.py",
+      "bytes": 6208,
+      "sha256": "3fd947e6718a76c132292efdbe13fbc4b971381be8a0c788d33a2127cddef828"
+    },
+    {
+      "path": "v2/experiments/vehicle_reader_preflight_v1/reader.py",
+      "bytes": 13006,
+      "sha256": "06266d3595b27c829da4fdfd947c30aefe36835f8a57117e56cacbc380f52a56"
+    },
+    {
+      "path": "v2/experiments/vehicle_selection_recovery_v1/policy.py",
+      "bytes": 5733,
+      "sha256": "426226d4abf91e75842d110c918dafd81006b3aea6ab0e045e4317e0929c1da7"
+    },
+    {
+      "path": "v2/experiments/vehicle_shape_training_v1/fits/square/fit_20261208T120829Z_b918076e/checkpoints/update_1024.pt",
+      "bytes": 30683463,
+      "sha256": "1074fcd45c3d159a5123dca35c37b76f5342187b4f78d7378efbb1b3e25fde98"
+    },
+    {
+      "path": "v2/releases/image_v1/app.py",
+      "bytes": 12302,
+      "sha256": "b931574470ab45945c2ef6f8b74c3450a7b534b71fcfa7196a8fc42504284b44"
+    },
+    {
+      "path": "v2/releases/image_v1/engine.py",
+      "bytes": 3948,
+      "sha256": "f6728c1a92651cb855ec650c13961063f95a5feffa28c1eeded4cf3ec47fa2a5"
+    },
+    {
+      "path": "v2/releases/image_v1/example.json",
+      "bytes": 181,
+      "sha256": "245babb827a1be04f16c3645707bbcd0049ff101fdf7c0b50661c061d7af8560"
+    },
+    {
+      "path": "v2/releases/image_v1/launch.py",
+      "bytes": 1243,
+      "sha256": "b05bc0aebadd7694f6859e9c60601f9b497e392e6fea4494fbffadac3be03f11"
+    },
+    {
+      "path": "v2/releases/image_v1/prepare.py",
+      "bytes": 6862,
+      "sha256": "f43731012ef201a96efc2705397820c4a8889b3985978629b652a60bfe745486"
+    },
+    {
+      "path": "v2/releases/image_v1/selected_policy.py",
+      "bytes": 5805,
+      "sha256": "52a97706a1494fff867b03b2230aebc4123021e150e7c068f4ecda9859002016"
+    },
+    {
+      "path": "v2/releases/image_v1/support.py",
+      "bytes": 4446,
+      "sha256": "3ce0cccaf8bea034e62ae508cb77139397bf075a798caf2429876b6a3d22a46e"
+    },
+    {
+      "path": "v2/releases/image_v1/tests_ui.py",
+      "bytes": 5089,
+      "sha256": "3fffe9cab23221913bc50aeda35e127fe72512b82ed84798b560ebfbf4e2863f"
+    },
+    {
+      "path": "v2/releases/image_v1/vehicle.py",
+      "bytes": 4012,
+      "sha256": "7f958d4171bcb79f326a7724d18f3265d01b1fd37a896201984e56571f110bff"
+    },
+    {
+      "path": "v2/releases/image_v1/verify.py",
+      "bytes": 8516,
+      "sha256": "27f92330b2779189f5f3ce132897a242af3cc5403a0bccbaed73b44a26a930ec"
+    },
+    {
+      "path": "v2/src/alpr/__init__.py",
+      "bytes": 110,
+      "sha256": "a3bda9c2516b7e44df51b476412ebbcd8043d8de367f062bba3b6ff3fbe467c5"
+    },
+    {
+      "path": "v2/src/alpr/association.py",
+      "bytes": 528,
+      "sha256": "bb362351349a582a1e578e1d5a92592e7ccaf04d9307ca8d76418afab8c60ef7"
+    },
+    {
+      "path": "v2/src/alpr/association_image_pipeline.py",
+      "bytes": 9082,
+      "sha256": "b6bc1f3df63aa7ea5abed37fea5f3316c119836e6d3e3ef81fe9e76627d92fc5"
+    },
+    {
+      "path": "v2/src/alpr/classification.py",
+      "bytes": 466,
+      "sha256": "4b27cc096cd43113b91c3ddf2e54838abc6e0480f0fb878de9009f97930119ff"
+    },
+    {
+      "path": "v2/src/alpr/detection.py",
+      "bytes": 443,
+      "sha256": "a9607e5dfea9fd8a894ea91986f89024580097a3a989e5b62d2dbcecdf073052"
+    },
+    {
+      "path": "v2/src/alpr/evaluation.py",
+      "bytes": 1092,
+      "sha256": "b32dc9244eb53bd88c02fa010226d679b529f5b312997d7f259e8e0bfeaa73db"
+    },
+    {
+      "path": "v2/src/alpr/geometry.py",
+      "bytes": 776,
+      "sha256": "64e7587054b209907ac4e0ae3e37a492005b0b0f2d1b424b744e7ff18c8e126a"
+    },
+    {
+      "path": "v2/src/alpr/image_pipeline.py",
+      "bytes": 18680,
+      "sha256": "8ad5c3dac6df8f95e0e70d90f4c3fc9583f3e328a1e035761ed89c41b4a37292"
+    },
+    {
+      "path": "v2/src/alpr/ocr.py",
+      "bytes": 703,
+      "sha256": "e6105db5252ed6daec5786745a5b82daf1ebf2f610a46afa51d30ad36aa66182"
+    },
+    {
+      "path": "v2/src/alpr/ocr_image_pipeline.py",
+      "bytes": 9863,
+      "sha256": "481f16466c735b3b4073c5aa5bdbb4af81be9556c64cfafb529a91ea012f2c8f"
+    },
+    {
+      "path": "v2/src/alpr/pipeline.py",
+      "bytes": 1588,
+      "sha256": "c1818951690dd78a982971a0c00cd03119711e828de4204519a71d659026e59e"
+    },
+    {
+      "path": "v2/src/alpr/plate_localization.py",
+      "bytes": 526,
+      "sha256": "c4608051ccfabcc576475d6f6d2000239517965c2d9c660a428fa72f937a813a"
+    },
+    {
+      "path": "v2/src/alpr/quality.py",
+      "bytes": 469,
+      "sha256": "42091bfa4d4c9bebd67fe333e350f6ba5efb368df7df7fd225643dc4c90e7491"
+    },
+    {
+      "path": "v2/src/alpr/reliability.py",
+      "bytes": 697,
+      "sha256": "5f11cceb457215f2e8a662918f4d2a50bc8fa125ea47d8ddad08fdfb6e82961a"
+    },
+    {
+      "path": "v2/src/alpr/results.py",
+      "bytes": 7700,
+      "sha256": "94e48bd2fc346f276d4ca4d5b38816a84bd7e47574dd041bafe43e773c968ce2"
+    },
+    {
+      "path": "v2/src/alpr/runtime.py",
+      "bytes": 691,
+      "sha256": "52e073d7fac4b156424c786cb9022396e28c5491431fb06ffd1b064ad5b8af50"
+    }
+  ],
+  "policy_derivation": {
+    "source": {
+      "path": "v2/experiments/vehicle_selection_recovery_v1/policy.py",
+      "bytes": 5733,
+      "sha256": "426226d4abf91e75842d110c918dafd81006b3aea6ab0e045e4317e0929c1da7"
+    },
+    "change": "Only replace the common import with release support; all selection logic is unchanged."
+  },
+  "CPU_note": "Same model/settings on CPU; compare numerically and semantically on regression fixtures, no bitwise CUDA claim.",
+  "revision_history": [
+    {
+      "number": 2,
+      "initial_manifest_sha256": "85e3abc3c40383e9347e03bfc458fcf850d440a865168653c76ee939b96af5f7",
+      "reason": "Allow local-only Windows asyncio socketpair in UI verification; correct AppTest state setter; bind exports to revised manifest. No neural/prediction rule change.",
+      "changed_assets": [
+        {
+          "path": "v2/releases/image_v1/engine.py",
+          "previous_sha256": "8074f81f22c399be253e60b524e4e2fefe1510da4a2aa48d94cdee17197ae135",
+          "sha256": "f6728c1a92651cb855ec650c13961063f95a5feffa28c1eeded4cf3ec47fa2a5"
+        },
+        {
+          "path": "v2/releases/image_v1/support.py",
+          "previous_sha256": "a423a49b95295d3594cb0c3d2baed27873aa09794ba0dd0bfb02c93cf26f6784",
+          "sha256": "49c06298ff55a449e7653f5dc5913efca344232c32fe022a640664be254871de"
+        },
+        {
+          "path": "v2/releases/image_v1/tests_ui.py",
+          "previous_sha256": "33adc1461786ee1bbf7745fe5b281d43d6b93371a3055e019b979a64ba74de54",
+          "sha256": "1b310512f721f034a1cb78b6f6fdd1f97fad5b74e5be3d6043bcbf52cc77bf33"
+        },
+        {
+          "path": "v2/releases/image_v1/verify.py",
+          "previous_sha256": "11e9b45edcfb15d6432405b523be07cea256da6eb5c4251dc20609b3484adf5a",
+          "sha256": "27f92330b2779189f5f3ce132897a242af3cc5403a0bccbaed73b44a26a930ec"
+        }
+      ],
+      "previous_attempt": "runs/verification_20261212T144504Z_27dccbc3",
+      "previous_attempt_outcome": "354/354 CUDA archive replays, CPU fixtures and fallback reached completion; UI setup blocked by local socket guard before final reports were saved. Not a completed verification receipt."
+    },
+    {
+      "number": 3,
+      "previous_manifest_sha256": "76c1bc9c150a4a0cb5c3e12d6577323b240d1dcbe5eba8e3313f33b2833ab816",
+      "changed_assets": [
+        {
+          "path": "v2/releases/image_v1/app.py",
+          "previous_sha256": "dd86fb51f90a3aad65ee807c6fe8ad74f04a10a344f7b5da42d49450756c6a23",
+          "sha256": "2b37c1f05319c4b79cd0d02e4e7b1320b7c7b54ea26e3b23df23f27f38292bc4"
+        },
+        {
+          "path": "v2/releases/image_v1/support.py",
+          "previous_sha256": "49c06298ff55a449e7653f5dc5913efca344232c32fe022a640664be254871de",
+          "sha256": "8dff287d8221aa7d4201b0908e7884c47f2b20def6af61ac19e9fde6b0e226fc"
+        }
+      ],
+      "reason": "Catch optional decoder ImportError for corrupt uploads after Ultralytics patches PIL.Image.open. Supported image preprocessing and all model predictions are unchanged; no package installation.",
+      "previous_attempt": "runs/verification_20261212T144745Z_bf2b40c0",
+      "previous_attempt_outcome": "354 CUDA replays, CPU fixtures, automatic fallback and UI through CPU/failure recovery passed. Invalid-upload UI test exposed missing optional pi_heif fallback; attempt stopped before final reports. Retained without overwrite."
+    }
+  ],
+  "revision": {
+    "number": 5,
+    "reason": "Production runtime manifest excluding non-runtime research and GPU preparation assets."
+  }
+}
