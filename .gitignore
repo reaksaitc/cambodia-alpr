@@ -1,0 +1,42 @@
+﻿# Python environments
+.venv/
+.venv-gpu/
+venv/
+__pycache__/
+*.pyc
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+models/
+weights/
+
+# Private research and datasets
+data/
+datasets/
+research_archive/
+research_baseline/
+research/evidence/
+
+# Sensitive configuration
+.env
+.env.*
+*client_secret*
+*credentials*
+*.pem
+*.key
+
+# Generated files
+outputs/
+runs/
+logs/
+*.log
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

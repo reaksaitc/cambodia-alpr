@@ -1,0 +1,69 @@
+﻿# Cambodian Automatic License Plate Recognition
+
+An applied computer vision and multi-stage deep learning research project for Cambodian vehicles and license plates.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Input Image] --> B[YOLO26n Vehicle Detection]
+    B --> C[YOLO11n-OBB Plate Detection]
+    C --> D[MobileNetV3 Corner Regression]
+    D --> E[Perspective Rectification]
+    E --> F[YOLO11n Number Localization]
+    F --> G[ResNet18 Plate Classification]
+    F --> H[SVTRv2 OCR]
+    G --> I[Recognition Result]
+    H --> I
+```
+
+## Technical Stack
+
+Python, PyTorch, YOLO26, YOLO11, MobileNetV3,
+ResNet18, SVTRv2, CRNN, OpenCV, CUDA and Streamlit.
+
+## Research Scope
+
+- Vehicle detection and annotation refinement
+- Oriented license plate localization
+- Spatial corner regression and perspective transformation
+- Registration-number region localization
+- Plate category classification
+- Optical character recognition
+- Vehicle-plate association
+- Multi-model GPU inference integration
+
+## Research Results
+
+Reported historical development results:
+
+| Metric | Result |
+|---|---:|
+| Original OCR CER | 1.9360% |
+| Selected OCR CER | 0.8191% |
+| Warm GPU median latency | 200.4 ms |
+| Warm GPU p95 latency | 260.4 ms |
+| Complete development predictions | 171/177 |
+
+These are historical development measurements, not
+independent field-test accuracy. Exact evaluation
+partition comparability remains subject to review.
+
+## Research Documentation
+
+See [Research Report](RESEARCH_REPORT.md).
+
+The private research collection contains 300 curated
+supporting artifacts organized into nine categories.
+
+## Repository Status
+
+This repository is a research portfolio presentation.
+
+The functional inference implementation, model checkpoints
+and private research archives are maintained separately.
+
+Source code, datasets and checkpoints are not included
+pending redistribution permission and dependency review.
+
+Standalone installation is not currently supported.
