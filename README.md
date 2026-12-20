@@ -67,3 +67,15 @@ Source code, datasets and checkpoints are not included
 pending redistribution permission and dependency review.
 
 Standalone installation is not currently supported.
+
+## Interactive Live Demo
+
+[![Launch ALPR Demo](https://img.shields.io/badge/Launch-Live%20Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://humidity-readily-coordinator-detroit.trycloudflare.com)
+
+Experience the Cambodian ALPR system through an interactive
+Streamlit application with GPU-accelerated inference.
+
+> **Availability:** The demonstration is locally hosted through
+> Cloudflare Tunnel and available during supervised sessions.
+> The temporary URL may change when the tunnel restarts.
+
