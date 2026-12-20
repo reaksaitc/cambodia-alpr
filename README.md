@@ -70,7 +70,7 @@ Standalone installation is not currently supported.
 
 ## Interactive Live Demo
 
-[![Launch ALPR Demo](https://img.shields.io/badge/Launch-Live%20Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://humidity-readily-coordinator-detroit.trycloudflare.com)
+[![Launch ALPR Demo](https://img.shields.io/badge/Launch-Live%20Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://pan-utils-drawings-liberal.trycloudflare.com)
 
 Experience the Cambodian ALPR system through an interactive
 Streamlit application with GPU-accelerated inference.
