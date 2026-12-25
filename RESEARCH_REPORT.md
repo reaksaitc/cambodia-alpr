@@ -1,5 +1,5 @@
 ﻿# Cambodian Automatic License Plate Recognition
-## Consolidated Research and Technical Report
+## Research and Technical Report
 
 ## Abstract
 
@@ -113,7 +113,7 @@ The selected release integrates:
 
 The local application supports image input, prediction visualization and JSON/CSV export controls.
 
-The existing release engine and its historical runtime dependencies are retained to preserve validated behavior.
+The selected inference implementation is organized into one canonical source package with external private runtime assets.
 
 ## 9. Evaluation and Computational Performance
 
@@ -171,14 +171,7 @@ Full post-migration regression equivalence and export-content verification remai
 
 ## 12. Research Evidence and Provenance
 
-Historical source locations identified during the research handover include:
-
-- v2/docs/phase6e_revised_ocr_pilots_20261122T110613Z_cad0c32f.md
-- v2/releases/image_v1/completion_report.md
-- v2/releases/image_v1/release_manifest_runtime.json
-- v2/releases/image_v1/release_manifest_v4.json
-- v2/experiments/phase4e/frozen_comparison.json
-- research_archive/v2_research/experiments/
+Historical research records are preserved privately.
 
 These records support further examination of training methodology, model selection, evaluation and historical integrity.
 
@@ -188,7 +181,7 @@ Historical quantitative values were obtained through the research handover. Thei
 
 The working local environment uses Python 3.12.9, PyTorch 2.14.0+cu130, Streamlit 1.64.0 and NVIDIA GeForce RTX 4050.
 
-The application is launched through run.ps1 using the existing environment.
+Launch the application using bash run.sh from the public repository.
 
 Historical manifests remain separate from runtime integrity verification.
 
@@ -239,25 +232,8 @@ when interpreting numerical comparisons.
 
 The final selected checkpoints remain unchanged.
 
-### Supporting evidence
+### Supporting Evidence
 
-- [01 dataset engineering](research/evidence/01_dataset_engineering): 19 evidence files.
-- [02 vehicle detection](research/evidence/02_vehicle_detection): 85 evidence files.
-- [03 plate localization](research/evidence/03_plate_localization): 45 evidence files.
-- [04 geometric rectification](research/evidence/04_geometric_rectification): 23 evidence files.
-- [05 number localization](research/evidence/05_number_localization): 15 evidence files.
-- [06 plate classification](research/evidence/06_plate_classification): 28 evidence files.
-- [07 ocr recognition](research/evidence/07_ocr_recognition): 38 evidence files.
-- [08 system integration](research/evidence/08_system_integration): 38 evidence files.
-- [09 foundations and provenance](research/evidence/09_foundations_and_provenance): 9 evidence files.
+The private research collection contains 300 curated artifacts across nine technical investigation categories. These records are preserved privately for research traceability.
 
-The [evidence index](research/evidence/source_index.csv) records
-the original path, curated path and SHA-256 digest of each
-supporting artifact.
-
-These files are retained for private research review.
-They are not automatically cleared for public redistribution.
-
-Historical manifests retain their original contents and paths.
-The complete original archive remains preserved separately.
-
+The unified application has successfully demonstrated local recognition of State and Custom license plates.

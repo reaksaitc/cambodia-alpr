@@ -9,13 +9,14 @@ from datetime import datetime, timezone
 import uuid
 
 HERE = Path(__file__).resolve().parent
-V2 = HERE.parents[1]
-ROOT = V2.parent
+ROOT = Path(os.environ["ALPR_ASSET_ROOT"]).resolve()
+V2 = ROOT / "v2"
+PRIVATE_RELEASE = V2 / "releases/image_v1"
 OLD_RULE = V2 / 'experiments/association_v1/policy.py'
 STRICT = V2 / 'experiments/vehicle_association_square_v1/policy.py'
 REFERENCE = V2 / 'experiments/plate_visible_association_v1/runs/comparison_20261212T133051Z_63eafd15'
-MANIFEST_RUNTIME = HERE / 'release_manifest_runtime.json'
-MANIFEST_V4 = HERE / 'release_manifest_v4.json'
+MANIFEST_RUNTIME = PRIVATE_RELEASE / 'release_manifest_runtime.json'
+MANIFEST_V4 = PRIVATE_RELEASE / 'release_manifest_v4.json'
 MANIFEST = MANIFEST_RUNTIME if MANIFEST_RUNTIME.exists() else MANIFEST_V4
 
 
@@ -46,13 +47,13 @@ def load(name, path):
 
 
 def verify_assets(manifest_file=None):
-    manifest_path = Path(manifest_file) if manifest_file else HERE / "release_manifest_runtime.json"
+    manifest_path = Path(manifest_file) if manifest_file else PRIVATE_RELEASE / "release_manifest_runtime.json"
     manifest = read(manifest_path)
 
     import ultralytics
     package = Path(ultralytics.__file__).resolve().parent
     prefix = "v2/.venv-gpu/Lib/site-packages/ultralytics/"
-    is_runtime = manifest_path.resolve() == (HERE / "release_manifest_runtime.json").resolve()
+    is_runtime = manifest_path.resolve() == (PRIVATE_RELEASE / "release_manifest_runtime.json").resolve()
 
     for item in manifest["assets"]:
         rel = item["path"]
@@ -102,6 +103,6 @@ def runtime(label, network=False):
             if not network or not isinstance(address, tuple) or address[0] not in ('127.0.0.1', '::1', 'localhost'):
                 raise PermissionError('Only local application connections are allowed')
     sys.addaudithook(audit)
-    sys.path.insert(0, str(V2/'src'))
+    # Public package is configured by the launcher.
     print('RELEASE_RUN', out, flush=True)
     return out

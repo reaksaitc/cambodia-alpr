@@ -15,7 +15,7 @@ from .results import (AssociationDecision, Box, ComponentResult, ComponentStatus
                       GeometryOrigin, InferenceResult, Issue, LabelPrediction, Point, Quad,
                       RunContext, RunMode, TextPrediction, VehiclePlateRecord, Versions)
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(os.environ["ALPR_ASSET_ROOT"]).resolve()
 V2 = ROOT / 'v2'
 CONFIG = V2 / 'configs/image_application_v1.json'
 FREEZE = V2 / 'experiments/phase4e/frozen_comparison.json'

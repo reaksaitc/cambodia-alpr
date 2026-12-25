@@ -13,16 +13,7 @@ from pathlib import Path
 
 # Determine project root relative to this source file
 # engine.py is at src/cambodia_alpr/engine.py -> root is ../.. i.e. project root
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-V2_RELEASES = PROJECT_ROOT / 'v2' / 'releases' / 'image_v1'
-V2_SRC = PROJECT_ROOT / 'v2' / 'src'
-
-if str(V2_RELEASES) not in sys.path:
-    sys.path.insert(0, str(V2_RELEASES))
-if str(V2_SRC) not in sys.path:
-    sys.path.insert(0, str(V2_SRC))
-
-from engine import ReleaseEngine  # proven V2 implementation
+from cambodia_alpr.release_engine import ReleaseEngine
 
 
 class ModelsProxy(dict):
@@ -62,9 +53,6 @@ class ConsolidatedEngine(ReleaseEngine):
     """
 
     def __init__(self, device='auto'):
-        from .provision import provision_models
-        if not provision_models():
-            raise RuntimeError("Model checkpoint provisioning and SHA-256 verification failed.")
         super().__init__(device=device)
         self.models = ModelsProxy(self.models)
 

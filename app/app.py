@@ -10,13 +10,11 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 # Use project-relative paths from the workspace root
-BASE = HERE.parent / 'v2' / 'releases' / 'image_v1'
-sys.path.insert(0, str(BASE))
 SRC = HERE.parent / 'src'
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from support import load, ROOT, V2, read, sha
+from cambodia_alpr.support import load, ROOT, V2, read, sha
 
 # Bridge: Streamlit secrets support for MODEL_DOWNLOAD_BASE_URL.
 # Existing environment variables take precedence.
@@ -62,11 +60,11 @@ def csv_export(prediction):
         return "'" + text if text.startswith(('=', '+', '-', '@', '\t', '\r', '\n')) else text
     writer.writerow([safe(fields.get('VC')), safe(fields.get('PC')), safe(fields.get('PN')),
                      prediction.result.actual_device, round(prediction.result.stage_latency_ms['end_to_end'], 2),
-                     True, 'cambodia_image_v1'])
+                     True, 'cambodia_alpr'])
     return '﻿' + out.getvalue()
 
 
-presentation = load('image_ui_v3_presentation', HERE / 'presentation.py')
+presentation = load('alpr_presentation', HERE / 'presentation.py')
 theme = presentation.theme
 
 # Declare clipboard paste component at module level
@@ -229,7 +227,7 @@ def main():
         st.caption(f"{result.actual_device.upper()} · {result.stage_latency_ms['end_to_end']:.0f} ms recognition · Model loading excluded")
         if result.device_fallback_reason: st.info('Using CPU. ' + result.device_fallback_reason)
         exported = prediction.export()
-        exported['application_version'] = 'cambodia_image_v1'
+        exported['application_version'] = 'cambodia_alpr'
         exported['source_image_sha256'] = signature[0] if signature else ''
         a, b = st.columns(2)
         a.download_button('Download JSON', json.dumps(exported, ensure_ascii=False, indent=2, allow_nan=False),

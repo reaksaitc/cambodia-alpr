@@ -1,4 +1,5 @@
 """Selectable, versioned OCR on the evaluated image engine; no training or labels."""
+import os
 from copy import deepcopy
 from dataclasses import dataclass, field, replace
 import hashlib
@@ -17,6 +18,10 @@ CONFIG = V2 / 'configs/image_application_v3.json'
 def configuration():
     settings = json.loads(CONFIG.read_text(encoding='utf-8'))
     frozen = V2 / settings['evaluated_freeze']
+    if os.environ.get('ALPR_PRODUCTION_RUNTIME') == '1' or not frozen.exists():
+        from cambodia_alpr.support import verify_assets
+        verify_assets()
+        return settings
     if file_hash(frozen) != settings['evaluated_freeze_sha256']:
         raise ValueError('Evaluated pipeline manifest changed')
     for item in json.loads(frozen.read_text(encoding='utf-8'))['files']:

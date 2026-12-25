@@ -3,12 +3,9 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-BASE = HERE.parent / 'v2' / 'releases' / 'image_v1'
-sys.path.insert(0, str(BASE))
-from support import load
+from cambodia_alpr.support import load
 
-styles = load('image_ui_v3_existing_styles', HERE.parent / 'v2' / 'releases' / 'image_ui_v2' / 'app.py')
-theme = styles.accessible_theme
+from theme import accessible_theme as theme
 
 
 def labels_for(prediction):

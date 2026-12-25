@@ -1,112 +1,183 @@
-﻿# Cambodian Automatic License Plate Recognition
+# Cambodian Automatic License Plate Recognition
 
-An applied computer vision and multi-stage deep learning research project for Cambodian vehicles and license plates.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?logo=opencv&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Interactive%20Demo-FF4B4B?logo=streamlit&logoColor=white)
+![CUDA](https://img.shields.io/badge/CUDA-GPU%20Inference-76B900?logo=nvidia&logoColor=white)
+
+## Project Overview
+
+Cambodian Automatic License Plate Recognition (ALPR) is an
+applied computer vision and deep learning research project
+designed to recognize Cambodian vehicles and license plates
+from images.
+
+The system integrates six specialized neural networks,
+geometric image processing, vehicle-plate association and
+optical character recognition into a unified inference pipeline.
+
+## Interactive Demo
+
+[![Launch ALPR Demo](https://img.shields.io/badge/Launch-Live%20Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://glen-definition-gore-late.trycloudflare.com)
+
+The interactive application supports:
+
+- Vehicle image upload and clipboard input.
+- Vehicle detection and classification.
+- Oriented license plate detection.
+- Perspective rectification.
+- License plate category classification.
+- Registration-number recognition.
+- Annotated image visualization.
+- Rectified license plate preview.
+- JSON and CSV result export.
+- GPU acceleration and CPU fallback.
+- Light and dark appearance modes.
+
+> The online demo is available during supervised hosting
+> sessions through Cloudflare Tunnel.
+
+## Project Motivation
+
+Cambodian license plates present several recognition challenges,
+including different plate layouts, registration formats,
+vehicle types, perspective distortion and image quality.
+
+This project addresses these challenges through a modular
+computer vision pipeline that combines specialized neural
+networks with geometric image transformation.
 
 ## System Architecture
 
 ```mermaid
 flowchart TD
-    A[Input Image] --> B[YOLO26n Vehicle Detection]
-    B --> C[YOLO11n-OBB Plate Detection]
-    C --> D[MobileNetV3 Corner Regression]
-    D --> E[Perspective Rectification]
-    E --> F[YOLO11n Number Localization]
-    F --> G[ResNet18 Plate Classification]
-    F --> H[SVTRv2 OCR]
-    G --> I[Recognition Result]
-    H --> I
+    A[Input Vehicle Image] --> B[YOLO26n Vehicle Detection]
+    B --> C[Vehicle-Plate Association]
+    C --> D[YOLO11n-OBB Plate Detection]
+    D --> E[MobileNetV3 Corner Regression]
+    E --> F[Perspective Rectification]
+    F --> G[YOLO11n Number Localization]
+    F --> H[ResNet18 Plate Classification]
+    G --> H
+    G --> I[SVTRv2-T OCR]
+    H --> J[Structured Recognition Result]
+    I --> J
+    J --> K[Streamlit Application]
 ```
 
-## Technical Stack
+## Selected Deep Learning Models
 
-Python, PyTorch, YOLO26, YOLO11, MobileNetV3,
-ResNet18, SVTRv2, CRNN, OpenCV, CUDA and Streamlit.
+| Component | Architecture | Purpose |
+|---|---|---|
+| Vehicle detection | YOLO26n | Detect and categorize vehicles |
+| Plate detection | YOLO11n-OBB | Localize oriented license plates |
+| Corner regression | MobileNetV3-Small | Predict four plate corners |
+| Number localization | YOLO11n | Locate the registration-number region |
+| Plate classification | ResNet18 | Identify the license plate category |
+| Text recognition | SVTRv2-T | Recognize registration characters |
 
-## Research Scope
+## Research Methodology
 
-- Vehicle detection and annotation refinement
-- Oriented license plate localization
-- Spatial corner regression and perspective transformation
-- Registration-number region localization
-- Plate category classification
-- Optical character recognition
-- Vehicle-plate association
-- Multi-model GPU inference integration
+The project investigates:
 
-## Research Results
+- Dataset preparation and annotation refinement.
+- Vehicle detection and proposal selection.
+- Oriented license plate localization.
+- Spatial corner regression.
+- Perspective transformation.
+- Registration-number localization.
+- Plate classification with number-region masking.
+- OCR model comparison and evaluation.
+- Vehicle-plate association.
+- Multi-model GPU inference integration.
+
+## Research Achievements
 
 Reported historical development results:
 
-| Metric | Result |
+| Evaluation Metric | Result |
 |---|---:|
-| Original OCR CER | 1.9360% |
-| Selected OCR CER | 0.8191% |
+| CRNN baseline character error rate | 1.9360% |
+| Selected SVTRv2-T character error rate | 0.8191% |
 | Warm GPU median latency | 200.4 ms |
 | Warm GPU p95 latency | 260.4 ms |
-| Complete development predictions | 171/177 |
+| Development images | 177 |
+| Complete prediction records | 171/177 (96.61%) |
 
-These are historical development measurements, not
-independent field-test accuracy. Exact evaluation
-partition comparability remains subject to review.
+Prediction completeness is not recognition accuracy.
+OCR evaluation partition comparability requires confirmation.
+These measurements represent historical development results,
+not independent field-test accuracy.
 
-## Research Documentation
+The application has also demonstrated successful local
+recognition on State and Custom license plate examples.
 
-See [Research Report](RESEARCH_REPORT.md).
+For further technical details, see the
+[Research Report](RESEARCH_REPORT.md).
 
-The private research collection contains 300 curated
-supporting artifacts organized into nine categories.
+## Technical Stack
 
-## Repository Status
+| Area | Technologies |
+|---|---|
+| Programming | Python |
+| Deep Learning | PyTorch, Ultralytics |
+| Object Detection | YOLO26, YOLO11 |
+| Classification | ResNet18, MobileNetV3 |
+| OCR | SVTRv2-T |
+| Image Processing | OpenCV, NumPy, Pillow |
+| GPU Acceleration | NVIDIA CUDA |
+| Application | Streamlit |
+| Remote Access | Cloudflare Tunnel |
+| Version Control | Git, GitHub |
 
-This repository is a research portfolio presentation.
+## Project Structure
 
-The functional inference implementation, model checkpoints
-and private research archives are maintained separately.
-
-Source code, datasets and checkpoints are not included
-pending redistribution permission and dependency review.
-
-Standalone installation is not currently supported.
-
-## Interactive Live Demo
-
-[![Launch ALPR Demo](https://img.shields.io/badge/Launch-Live%20Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://glen-definition-gore-late.trycloudflare.com)
-
-Experience the Cambodian ALPR system through an interactive
-Streamlit application with GPU-accelerated inference.
-
-> **Availability:** The demonstration is locally hosted through
-> Cloudflare Tunnel and available during supervised sessions.
-> The temporary URL may change when the tunnel restarts.
-
-
-## Local Execution and Remote Demo
-
-### 1. Start Streamlit (Git Bash — Terminal 1)
-
-```bash
-cd /d/model_consolidated
-
-export PYTHONPATH="$(cygpath -w "$PWD/src");$(cygpath -w "$PWD/app");$(cygpath -w "$PWD")"
-export ALPR_PRODUCTION_RUNTIME=1
-export YOLO_AUTOINSTALL=false
-export YOLO_OFFLINE=true
-export HF_HUB_OFFLINE=1
-
-./.venv/Scripts/python.exe -m streamlit run app/app.py --server.port 8506 --server.address 127.0.0.1 --server.maxUploadSize 20 --browser.gatherUsageStats false
+```text
+cambodia-alpr/
+├── app/
+├── src/
+│   └── cambodia_alpr/
+├── configs/
+├── requirements.txt
+├── pyproject.toml
+├── run.sh
+├── RESEARCH_REPORT.md
+└── README.md
 ```
 
-Local application: http://127.0.0.1:8506
+The repository contains the selected application and inference
+source code. Model checkpoints, datasets, historical experiments
+and supporting runtime assets are maintained privately.
 
-### 2. Start Cloudflare Tunnel (Git Bash — Terminal 2)
+## Running the Application
+
+The following instructions target the maintainer's existing
+Windows development environment.
+
+### Terminal 1 — Local Application
+
+```bash
+cd /d/cambodia-alpr
+bash run.sh
+```
+
+Open: http://127.0.0.1:8506
+
+The launcher reuses the existing Python environment,
+model checkpoints and private runtime assets.
+
+### Terminal 2 — Online Demonstration
 
 ```bash
 cloudflared tunnel --url http://127.0.0.1:8506
 ```
 
-Copy the generated public HTTPS URL to access the application remotely.
+Copy the generated public HTTPS URL.
 
-### 3. Update the GitHub Live Demo URL
+### Terminal 3 — Update GitHub Demo URL
+
+Run this whenever Cloudflare generates a new URL:
 
 ```bash
 cd /d/cambodia-alpr
@@ -115,21 +186,32 @@ read -r -p "Enter new Cloudflare URL: " DEMO_URL
 
 if [[ "$DEMO_URL" =~ ^https://[a-z0-9-]+\.trycloudflare\.com$ ]]; then
     sed -i -E "s|https://[a-z0-9-]+\.trycloudflare\.com|$DEMO_URL|g" README.md
-    git add README.md
-    git commit -m "Update active live demo URL"
+    git add README.md &&
+    git commit -m "Update live demo URL" &&
     git push origin main
 else
     echo "Invalid Cloudflare URL."
 fi
 ```
 
-### Hosting Notes
+Keep Terminals 1 and 2 running during online demonstrations.
+Terminal 3 can be closed after updating GitHub.
 
-- Keep both terminals running during demonstrations.
-- The laptop must remain awake and connected to the internet.
-- Restarting Cloudflare generates a new temporary URL.
-- No PowerShell activation is required.
-- These commands target the original Windows working environment.
-- Authorized model checkpoints and runtime dependencies are required.
-- Remote access is intended for supervised demonstrations.
+## Limitations
+
+- Authorized model checkpoints and external runtime assets
+  are required for inference.
+- Standalone installation on a new machine is not supported.
+- Online demonstrations depend on the active host computer.
+- Independent field-test accuracy remains unverified.
+- Recognition results should be reviewed by a human.
+
+## Research Documentation
+
+The project presents the selected research implementation
+and its technical achievements for portfolio and educational
+purposes.
+
+Detailed historical experiments and supporting evidence
+are preserved separately in the private research workspace.
 

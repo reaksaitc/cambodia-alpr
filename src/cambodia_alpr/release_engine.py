@@ -4,13 +4,11 @@ import hashlib
 import json
 import time
 from types import SimpleNamespace
-from support import HERE, ROOT, V2, MANIFEST, sha, verify_assets
-from alpr.ocr_image_pipeline import OCRImagePipeline
-from alpr.results import ComponentStatus, Issue, RunMode
-from vehicle import VehiclePredictor
-import selected_policy
-
-
+from cambodia_alpr.support import HERE, ROOT, V2, MANIFEST, sha, verify_assets
+from cambodia_alpr.ocr_image_pipeline import OCRImagePipeline
+from cambodia_alpr.results import ComponentStatus, Issue, RunMode
+from cambodia_alpr.vehicle import VehiclePredictor
+from cambodia_alpr import selected_policy
 class ReleaseEngine(OCRImagePipeline):
     def __init__(self, device='auto'):
         manifest = verify_assets()
@@ -26,7 +24,7 @@ class ReleaseEngine(OCRImagePipeline):
         self.association_settings['selection_rules'] = dict(self.association_settings['selection_rules'])
         self.association_settings['selection_rules']['containment'] = manifest['association']
         self.provenance = {**self.provenance, 'release_manifest_sha256':sha(MANIFEST),
-            'release_engine_sha256':sha(HERE/'engine.py'), 'vehicle_adapter_sha256':sha(HERE/'vehicle.py'),
+            'release_engine_sha256':sha(HERE/'release_engine.py'), 'vehicle_adapter_sha256':sha(HERE/'vehicle.py'),
             'selected_association_sha256':sha(HERE/'selected_policy.py')}
         self.config_id = hashlib.sha256(json.dumps(self.provenance,sort_keys=True).encode()).hexdigest()
         self._load_svtr()

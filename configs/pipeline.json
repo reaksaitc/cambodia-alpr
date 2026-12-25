@@ -1,5 +1,5 @@
 {
-  "application_id": "alpr_v2_consolidated",
+  "application_id": "cambodia_alpr",
   "default_rectifier": "spatial_g3",
   "preferred_device": "auto",
   "allow_cpu_fallback": true,
@@ -8,7 +8,7 @@
   "max_upload_bytes": 20971520,
   "max_decoded_pixels": 24000000,
   "rectifier_labels": {
-    "spatial_g3": "Spatial corners — V2 candidate"
+    "spatial_g3": "Spatial corner rectification"
   },
   "association_policy": "highest-confidence vehicle, then highest-confidence plate within its padded crop",
   "spatial_registry": null,

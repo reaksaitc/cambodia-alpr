@@ -1,6 +1,6 @@
 """Bounded geometry preference with usable-center fallback, no labels or OCR."""
 import math,time
-from support import load,OLD_RULE,STRICT
+from cambodia_alpr.support import load,OLD_RULE,STRICT
 CENTER=load('soft_selection_frozen_center',OLD_RULE)
 GEOMETRY=load('soft_selection_frozen_geometry',STRICT)
 

@@ -45,3 +45,11 @@ Thumbs.db
 *.egg-info/
 build/
 dist/
+
+# Local runtime files
+.runtime/
+.streamlit/secrets.toml
+
+# Local runtime files
+.runtime/
+.streamlit/secrets.toml

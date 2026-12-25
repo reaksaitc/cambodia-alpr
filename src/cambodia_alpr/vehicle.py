@@ -3,7 +3,7 @@
 Numerical order, native NMS and inverse transforms follow the frozen experiment.
 Device is parameterized for CPU fallback; no optimizer, annotations or training loss.
 """
-from support import V2, load
+from cambodia_alpr.support import V2, load
 from pathlib import Path
 import ultralytics
 
